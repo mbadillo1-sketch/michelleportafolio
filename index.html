@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>MichBall · Michelle Badillo</title>
+  
+  <!-- Fuentes y CSS base -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Fondo animado con esferas (Michballs) -->
+  <div class="floating-bg" id="floatingBalls">
+    <!-- Estos span son necesarios para que el CSS de "floatBall" funcione -->
+    <span style="width: 300px; height: 300px; top: -50px; left: -50px; animation-delay: 0s;"></span>
+    <span style="width: 200px; height: 200px; top: 60%; left: 85%; animation-delay: -2s;"></span>
+    <span style="width: 150px; height: 150px; top: 30%; left: 40%; animation-delay: -5s;"></span>
+    <span style="width: 250px; height: 250px; top: 80%; left: 10%; animation-delay: -8s;"></span>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="hero reveal">
+      <div class="logo-area">
+        <span class="michball">✨ MichBall</span>
+        <span class="badge"><i class="fas fa-palette"></i> branding & diseño</span>
+      </div>
+      <div class="cta-header">
+        <a href="#contacto"><i class="fas fa-comment-dots"></i> ¡Hablemos!</a>
+      </div>
+    </header>
+
+    <!-- Presentación Principal -->
+    <section class="intro reveal">
+      <div class="intro-text">
+        <h1>Hola, soy Michelle!</h1>
+        <p>✧ Convierte ideas en resultados. Sé inolvidable, genera un mayor impacto y crece sin límites. ✧</p>
+        <button class="btn-movimiento" id="btnLeerMas"><i class="fas fa-arrow-right"></i> Leer más</button>
+      </div>
+      <div class="intro-avatar">
+        <i class="fas fa-crown" style="color:#e67396; font-size: 5rem;"></i>
+      </div>
+    </section>
+
+    <!-- Acerca de mí -->
+    <section class="reveal">
+      <h2 class="section-title"><i class="fas fa-star-of-life"></i> ACERCA DE MI</h2>
+      <div class="card" style="background: white;">
+        <i class="fas fa-user-astronaut"></i>
+        <h3>Michelle Tatiana Badillo Pérez</h3>
+        <p style="font-size:1.05rem; line-height:1.5;">Publicista y diseñadora publicitaria. Me especializo en crear soluciones visuales atractivas y estratégicas que permiten a las marcas destacarse y conectar con su público. Además, me desempeño como fotógrafa publicitaria, creando contenido visual de alto impacto que fortalece la identidad de marca y comunica de manera estratégica.</p>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="reveal">
+      <h2 class="section-title"><i class="fas fa-brush"></i> SERVICIOS</h2>
+      <div class="grid-2col">
+        <div class="card">
+          <i class="fas fa-trademark"></i>
+          <h3>Identidad Visual</h3>
+          <p>Desde logotipos hasta paletas de color y tipografías, creo un universo visual que te representa y te haga destacar.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Diseño Publicitario</h3>
+          <p>Creación visual para páginas web, aplicaciones y piezas clave de comunicación. Experiencias inolvidables.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-camera-retro"></i>
+          <h3>Fotografía</h3>
+          <p>Tu marca también puede resonar con un carrusel visual que da identidad y comunica de manera estratégica.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Estrategia Visual</h3>
+          <p>Asesoría para conectar cada elemento visual con los objetivos de negocio, logrando recordación y engagement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portafolio y Redes -->
+    <section class="reveal" id="portafolio">
+      <h2 class="section-title"><i class="fas fa-images"></i> PORTAFOLIO & REDES</h2>
+      <div class="redes-wrapper">
+        <div style="font-weight: 700; font-size: 1.6rem; color:#c44569;">✨ Proyectos recientes</div>
+        <div class="portfolio-gallery">
+          <div class="gallery-item">🎨 Branding Colectivo</div>
+          <div class="gallery-item">📸 Fotografía Lifestyle</div>
+          <div class="gallery-item">📱 UI/UX Publicitaria</div>
+          <div class="gallery-item">🎥 Reels Visuales</div>
+        </div>
+      </div>
+
+      <div style="background: #fff5f9; border-radius: 50px; padding: 2rem; margin-top: 1rem;">
+        <p style="text-align: center; font-size: 1.3rem; font-weight: 600; color:#c96181;"><i class="fas fa-heart"></i> Sígueme & Contáctame <i class="fas fa-heart"></i></p>
+        <div class="social-icons" id="contacto">
+          <a href="mailto:michelleprofesional@gmail.com" class="social-card" id="mailCopy"><i class="fas fa-envelope"></i> michelleprofesional@gmail.com</a>
+          <a href="tel:+573168111127" class="social-card" id="phoneCopy"><i class="fas fa-phone-alt"></i> 316 8111127</a>
+          <a href="https://instagram.com/michelleprofesional" class="social-card" target="_blank"><i class="fab fa-instagram"></i> @michelleprofesional</a>
+          <a href="https://tiktok.com/@michelleprofesional_" class="social-card" target="_blank"><i class="fab fa-tiktok"></i> @michelleprofesional_</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <p>Michelle Badillo · Diseño que transforma · <i class="fas fa-copyright"></i> 2026</p>
+    </footer>
+  </div>
+
+  <!-- Script para el efecto Reveal (opcional si lo necesitas) -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach(reveal => {
+        const windowHeight = window.innerHeight;
+        const revealTop = reveal.getBoundingClientRect().top;
+        if (revealTop < windowHeight - 100) {
+          reveal.classList.add('active');
+        }
+      });
+    });
+    // Activar los que ya están visibles al cargar
+    window.dispatchEvent(new Event('scroll'));
+  </script>
+</body>
+</html>

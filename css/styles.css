@@ -1,0 +1,332 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fff5f9 0%, #ffeef4 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2d1b2a;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* decoración flotante "michballs" */
+    .floating-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1; /* <--- CAMBIA ESTO DE 0 A -1 */
+  overflow: hidden;
+}
+    .floating-bg span {
+      position: absolute;
+      background: radial-gradient(circle, rgba(255,180,200,0.25) 0%, rgba(255,210,225,0) 70%);
+      border-radius: 50%;
+      animation: floatBall 18s infinite alternate ease-in-out;
+    }
+    @keyframes floatBall {
+      0% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.4; }
+      100% { transform: translateY(-60px) translateX(40px) scale(1.2); opacity: 0.8; }
+    }
+
+    /* contenedor principal */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header con logo animado */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding-top: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .michball {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e26d8c, #c44569);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      transition: all 0.3s ease;
+      cursor: default;
+      animation: softGlow 2s infinite alternate;
+    }
+    @keyframes softGlow {
+      0% { text-shadow: 0 0 0 rgba(194, 69, 105, 0.2);}
+      100% { text-shadow: 0 0 8px rgba(194, 69, 105, 0.4);}
+    }
+    .badge {
+      background: #ffe2ec;
+      padding: 0.3rem 0.9rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #b83b5e;
+    }
+    .cta-header a {
+      background: #f8cddf;
+      padding: 0.7rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #a13e5c;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 12px rgba(194, 69, 105, 0.1);
+    }
+    .cta-header a:hover {
+      background: #e49bb7;
+      color: white;
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 14px 22px rgba(194, 69, 105, 0.25);
+    }
+
+    /* presentación principal */
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 245, 245, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 70px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 4rem;
+      box-shadow: 0 20px 35px -12px rgba(194, 69, 105, 0.15);
+      border: 1px solid rgba(255, 200, 214, 0.8);
+    }
+    .intro-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: #c44569;
+      margin-bottom: 0.75rem;
+    }
+    .intro-text p {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      color: #5e3a4b;
+      max-width: 500px;
+      margin-bottom: 1.8rem;
+    }
+    .btn-movimiento {
+      background: linear-gradient(95deg, #f2a2bd, #e67396);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 12px rgba(230, 115, 150, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-movimiento:hover {
+      transform: translateY(-5px) scale(1.02);
+      background: linear-gradient(95deg, #e67396, #c44569);
+      box-shadow: 0 18px 28px rgba(196, 69, 105, 0.3);
+    }
+    .intro-avatar {
+      background: #ffecf0;
+      width: 180px;
+      height: 180px;
+      border-radius: 58% 42% 65% 35% / 42% 48% 52% 58%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      animation: morph 8s infinite ease-in-out;
+      box-shadow: 0 20px 30px -8px rgba(0,0,0,0.1);
+    }
+    @keyframes morph {
+      0% { border-radius: 58% 42% 65% 35% / 42% 48% 52% 58%; }
+      50% { border-radius: 45% 55% 40% 60% / 55% 40% 60% 45%; }
+      100% { border-radius: 58% 42% 65% 35% / 42% 48% 52% 58%; }
+    }
+
+    /* secciones con estilo tarjetas */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.5rem 0;
+      display: inline-block;
+      background: linear-gradient(120deg, #c44569, #e07a9e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      border-left: 6px solid #e67396;
+      padding-left: 20px;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .card {
+      background: rgba(255, 248, 250, 0.9);
+      backdrop-filter: blur(2px);
+      border-radius: 48px;
+      padding: 1.8rem;
+      transition: all 0.35s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+      border: 1px solid #ffe2ed;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.01);
+      background: white;
+      border-color: #f6c2d6;
+      box-shadow: 0 32px 44px -18px rgba(196, 69, 105, 0.25);
+    }
+    .card i {
+      font-size: 2.5rem;
+      color: #e67396;
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #b34262;
+    }
+    .service-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+    .service-list li {
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .service-list span {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #c95c7e;
+    }
+    .service-list p {
+      color: #5f3e4a;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* porfolio + redes estilo premium */
+    .redes-wrapper {
+      background: linear-gradient(115deg, #ffecf2, #ffe4ed);
+      border-radius: 60px;
+      padding: 2rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .social-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .social-card {
+      background: white;
+      padding: 0.8rem 1.6rem;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      transition: all 0.25s;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+      text-decoration: none;
+      color: #c44569;
+    }
+    .social-card i {
+      font-size: 1.8rem;
+      transition: 0.2s;
+    }
+    .social-card:hover {
+      background: #c44569;
+      color: white;
+      transform: translateY(-5px) rotate(2deg);
+      box-shadow: 0 18px 22px rgba(196, 69, 105, 0.3);
+    }
+    .social-card:hover i {
+      color: white;
+    }
+
+    /* footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 1.5rem;
+      border-top: 1px dashed #f4bfd2;
+      color: #b86a86;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      .container { padding: 1rem; }
+      .intro { flex-direction: column; text-align: center; gap: 2rem; }
+      .intro-text h1 { font-size: 2.4rem; }
+      .hero { flex-direction: column; gap: 1rem; }
+      .section-title { font-size: 1.8rem; }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .portfolio-gallery {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .gallery-item {
+      background: #ffeef4;
+      border-radius: 30px;
+      padding: 1rem 1.8rem;
+      font-weight: 600;
+      color: #b34262;
+      transition: all 0.2s;
+      border: 1px solid #f7cfdf;
+      backdrop-filter: blur(4px);
+    }
+    .gallery-item:hover {
+      background: #e49bb7;
+      color: white;
+      transform: scale(1.05);
+    }
